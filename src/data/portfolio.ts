@@ -309,6 +309,41 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: ['3-Service Stack', 'IsolationForest ML', 'Cleaning Studio', 'Flyway V1–V4'],
   },
+  {
+    id: 'enviroforge-ai',
+    index: '04',
+    title: 'EnviroForge AI',
+    tagline: 'AI-Powered Development & Environment Management Platform',
+    category: 'AI & DevOps',
+    summary:
+      'Multi-service platform (React 18 + Node.js API Gateway + FastAPI + Java 21 Spring Boot + Neon PostgreSQL) unifying project management, GitHub repo linking, rule-based code/test analysis, synthetic data generation, and service health monitoring.',
+    description:
+      'EnviroForge AI brings project management, GitHub repository integration, syntax-tree/import-based code analysis, weighted rule-based test selection & execution (pytest), synthetic data generation (Faker), and backend service health monitoring into one platform. The React 18 frontend (Vercel) talks to a Node.js/Express API Gateway (Render) that routes /api/java/* to Java 21 Spring Boot and all other /api/* traffic to Python FastAPI, sharing Neon PostgreSQL managed via SQLAlchemy and Alembic. Note: Environment Lab provisioning runs in Demo Mode on Render Free because Docker orchestration is unavailable there.',
+    problemStatement:
+      'Software teams often manage projects, repositories, testing, synthetic test data, and service health across separate tools—fragmenting workflows and making code-change impact harder to judge.',
+    proposedSolution:
+      'Centralizes projects, GitHub links (with duplicate checks), AST/import-based weighted test ranking (no LLM), isolated pytest runs, Faker synthetic data, and aggregated health checks behind a single Node.js API Gateway.',
+    technologies: ['React 18', 'TypeScript', 'Vite', 'FastAPI', 'Node.js / Express', 'Java 21 / Spring Boot', 'Neon PostgreSQL', 'SQLAlchemy / Alembic', 'Faker'],
+    features: [
+      'Authentication with password hashing, JWT sessions, refresh-session revocation on logout, and role checks.',
+      'Project CRUD (archiving on delete) and GitHub repository listing/linking with duplicate-connection checks.',
+      'AST/import-based code analysis with transparent weighted rule-based test ranking (no LLM) and isolated pytest execution.',
+      'Synthetic test-data generation using Faker, including boundary and invalid cases for negative testing.',
+      'Aggregated health checks & analytics dashboard (Environment Lab provisioning clearly runs in Demo Mode on Render Free).',
+    ],
+    deployment: 'Live on Vercel + Render',
+    liveUrl: 'https://enviroforge-ai-platform.vercel.app',
+    reportPdfUrl: './project-reports/enviroforge-ai/enviroforge_ai_report.pdf',
+    architectureNote:
+      'Verified from project report PDF: React 18 SPA (Vercel) -> Node.js/Express API Gateway (Render) -> routes /api/java/* to Java 21 Spring Boot and /api/* to Python FastAPI, both sharing Neon PostgreSQL (SQLAlchemy/Alembic). Test results reported: Python 6/6, Java 2/2, Gateway 3/3, React 28/28 passed.',
+    architectureFlow: [
+      { label: 'React 18 SPA', sub: 'Vercel • Recharts', tone: 'input' },
+      { label: 'Node.js Gateway', sub: 'Routing • Rate Limit', tone: 'core' },
+      { label: 'FastAPI + Spring', sub: 'AST • Pytest • Faker', tone: 'service' },
+      { label: 'Neon PostgreSQL', sub: 'SQLAlchemy / Alembic', tone: 'output' },
+    ],
+    highlights: ['3-Backend Gateway', 'AST Test Ranking', '6+2+3+28 Tests Pass', 'Demo-Mode Lab'],
+  },
 ];
 
 export const RESEARCH: ResearchItem = {

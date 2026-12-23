@@ -41,7 +41,7 @@ export interface ProjectItem {
   index: string;
   title: string;
   tagline: string;
-  category: 'AI & Security' | 'AI & HCI' | 'AI & Data';
+  category: 'AI & Security' | 'AI & HCI' | 'AI & Data' | 'AI & DevOps';
   summary: string;
   description: string;
   problemStatement?: string;

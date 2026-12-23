@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
   BarChart3,
+  Cpu,
   ExternalLink,
   FileText,
   Hand,
@@ -24,6 +25,8 @@ function ProjectSchematicPreview({ project }: { project: ProjectItem }) {
       ? ShieldCheck
       : project.id === 'gestureos'
       ? Hand
+      : project.id === 'enviroforge-ai'
+      ? Cpu
       : BarChart3;
 
   return (
@@ -233,7 +236,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [techFilter, setTechFilter] = useState<string>('All');
 
-  const categories = ['All', 'AI & Security', 'AI & HCI', 'AI & Data'];
+  const categories = ['All', 'AI & Security', 'AI & HCI', 'AI & Data', 'AI & DevOps'];
   const featuredTechs = useMemo(
     () => ['All', 'React', 'FastAPI', 'Python', 'PostgreSQL', 'TypeScript'],
     []
@@ -257,7 +260,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           <SectionHeading
             eyebrow="Featured Projects"
             title="Live deployed AI & software work"
-            description="All three platforms are live and deployed. Explore each project's live application, architecture overview, and structured case study."
+            description="All four platforms are live and deployed. Explore each project's live application, architecture overview, and verified report."
           />
 
           {/* Category Filter */}
@@ -303,7 +306,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         </div>
 
         {/* Project Cards Grid */}
-        <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, idx) => (
               <ProjectCard

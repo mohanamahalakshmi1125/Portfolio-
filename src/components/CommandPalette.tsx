@@ -135,6 +135,17 @@ export function CommandPalette({ open, theme, onClose, onToggleTheme }: CommandP
           window.open('https://datasentinelai-production.up.railway.app/', '_blank', 'noopener,noreferrer');
         },
       },
+      {
+        id: 'enviroforge',
+        label: 'Open Live EnviroForge AI',
+        group: 'Links',
+        hint: 'Vercel',
+        icon: Sparkles,
+        run: () => {
+          onClose();
+          window.open('https://enviroforge-ai-platform.vercel.app', '_blank', 'noopener,noreferrer');
+        },
+      },
     ];
   }, [onClose, onToggleTheme, theme]);
 
